@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Bricolage_Grotesque, DM_Sans } from 'next/font/google'
 import { LanguageProvider } from '@/shared/i18n/language-context'
-import { SITE_META } from '@/shared/config/site'
+import { OG_IMAGE, SITE_META, SITE_URL } from '@/shared/config/site'
 import './globals.css'
 
 const bricolage = Bricolage_Grotesque({
@@ -19,6 +19,7 @@ const dmSans = DM_Sans({
 const { title, description } = SITE_META.es
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title,
   description,
   applicationName: 'MOBAL',
@@ -38,11 +39,14 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'es_ES',
     siteName: 'MOBAL',
+    url: '/',
+    images: [OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
     title,
     description,
+    images: [OG_IMAGE],
   },
   icons: {
     icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
