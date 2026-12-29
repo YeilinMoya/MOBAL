@@ -1,5 +1,10 @@
 import type { Lang } from '@/shared/i18n/lang'
 
+/** Cambiar aquí cuando haya dominio propio. */
+export const SITE_URL = 'https://mobal.yeilinmoyaa.workers.dev'
+
+export const OG_IMAGE = { url: '/og.png', width: 1200, height: 630, alt: 'MOBAL — Hacemos que tu idea funcione' }
+
 export const SITE_META: Record<Lang, { title: string; description: string }> = {
   es: {
     title: 'MOBAL — Estudio de soluciones digitales',
