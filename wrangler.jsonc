@@ -2,6 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "mobal",
   "compatibility_date": "2026-12-29",
+  "previews": {},
   "assets": {
     "directory": "./out",
     "not_found_handling": "404-page"
