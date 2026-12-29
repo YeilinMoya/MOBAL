@@ -9,6 +9,15 @@ Sitio de MOBAL, estudio de soluciones digitales. Next.js, TypeScript y Tailwind 
 
 Otros comandos: `pnpm test`, `pnpm typecheck`, `pnpm build`.
 
+## Publicar en Cloudflare
+
+El sitio se genera estático en `out/` y se sirve con Workers (`wrangler.jsonc`).
+
+- Desde GitHub: Cloudflare compila con `pnpm build` y publica con `npx wrangler deploy`.
+- Desde la compu: `pnpm run deploy`.
+
+Los encabezados de seguridad están en `public/_headers`.
+
 ## Estructura
 
     src/
