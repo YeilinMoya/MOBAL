@@ -10,3 +10,9 @@ export const LANGUAGES: { id: Lang; label: string; name: string }[] = [
 export function isLang(value: string | undefined): value is Lang {
   return value === 'es' || value === 'en'
 }
+
+export function langFromCookie(cookies: string): Lang | undefined {
+  const entry = cookies.split('; ').find((cookie) => cookie.startsWith(`${LANG_COOKIE}=`))
+  const value = entry?.slice(LANG_COOKIE.length + 1)
+  return isLang(value) ? value : undefined
+}

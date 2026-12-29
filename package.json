@@ -6,12 +6,11 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "deploy": "next build && npx wrangler deploy"
   },
   "dependencies": {
-    "@vercel/analytics": "1.6.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.16.0",
     "next": "16.4.6",

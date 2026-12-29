@@ -9,8 +9,8 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { SITE_META } from '@/shared/config/site'
-import { LANG_COOKIE, type Lang } from '@/shared/i18n/lang'
+import { LANG_COOKIE, langFromCookie, type Lang } from '@/shared/i18n/lang'
+import { useDocumentLanguage } from '@/shared/i18n/use-document-language'
 
 type LanguageContextValue = {
   lang: Lang
@@ -19,21 +19,16 @@ type LanguageContextValue = {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null)
 
-export function LanguageProvider({
-  initialLang = 'es',
-  children,
-}: {
-  initialLang?: Lang
-  children: ReactNode
-}) {
-  const [lang, setLangState] = useState<Lang>(initialLang)
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const [lang, setLangState] = useState<Lang>('es')
 
+  // El sitio es estático: el idioma guardado se lee ya en el navegador.
   useEffect(() => {
-    document.documentElement.lang = lang
-    const meta = SITE_META[lang]
-    document.title = meta.title
-    document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description)
-  }, [lang])
+    const saved = langFromCookie(document.cookie)
+    if (saved) setLangState(saved)
+  }, [])
+
+  useDocumentLanguage(lang)
 
   const setLang = useCallback((next: Lang) => {
     setLangState(next)
